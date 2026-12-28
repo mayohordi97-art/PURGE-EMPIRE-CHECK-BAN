@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>PURGE EMPIRE | CHECK BAN</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b12;color:#f4f6fb;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;justify-content:center;padding:25px 15px;
+}
+main{width:100%;max-width:480px}
+header{text-align:center;padding:35px 10px 25px}
+.logo{font-size:38px}
+h1{font-size:25px;letter-spacing:2px;margin:12px 0}
+h1 span{color:#36d69b}
+.subtitle{color:#8792a5;font-size:13px}
+.panel{
+ background:#111927;border:1px solid #26354a;
+ border-radius:16px;padding:23px;margin-top:15px;
+}
+.tag{color:#36d69b;font-size:11px;letter-spacing:2px}
+h2{font-size:19px;margin:12px 0}
+p{color:#9ba8bb;font-size:13px;line-height:1.6}
+label{display:block;margin:22px 0 9px;font-size:13px}
+input{
+ width:100%;padding:15px;background:#080e19;
+ border:1px solid #35445b;border-radius:9px;
+ color:white;font-size:16px;outline:none;
+}
+input:focus{border-color:#36d69b}
+button{
+ width:100%;padding:15px;margin-top:15px;
+ border:0;border-radius:9px;background:#20b981;
+ color:#06130e;font-weight:bold;font-size:15px;
+ cursor:pointer;
+}
+button:active{transform:scale(.98)}
+#result{
+ display:none;margin-top:18px;padding:16px;
+ border-radius:10px;background:#202b3b;
+ line-height:1.6;font-size:13px;
+}
+.notice{border-left:3px solid #e5ae48;padding-left:12px}
+footer{text-align:center;color:#68758a;font-size:11px;padding:25px}
+a{color:#36d69b}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">⚔️</div>
+<h1>PURGE <span>EMPIRE</span></h1>
+<div class="subtitle">CHECK BAN • WHATSAPP STATUS</div>
+</header>
+
+<section class="panel">
+<div class="tag">SYSTEM ONLINE</div>
+<h2>Vérification WhatsApp</h2>
+<p>Entre un numéro international pour lancer le contrôle de format.</p>
+
+<form id="checker">
+<label for="phone">Numéro WhatsApp</label>
+<input id="phone" type="tel"
+placeholder="+242 06 000 0000"
+autocomplete="tel" required>
+<button type="submit">LANCER LA VÉRIFICATION</button>
+</form>
+
+<div id="result" role="status"></div>
+</section>
+
+<section class="panel">
+<h2>À savoir</h2>
+<p class="notice">
+Ce prototype ne peut pas confirmer si un compte WhatsApp
+est banni. WhatsApp ne fournit pas d'API publique permettant
+de vérifier le bannissement de n'importe quel numéro.
+Aucun résultat de bannissement ne sera inventé.
+</p>
+<p>Pour demander de l'aide concernant un compte suspendu,
+utilise le support officiel WhatsApp.</p>
+<a href="https://www.whatsapp.com/contact/"
+target="_blank" rel="noopener">Contacter WhatsApp ↗</a>
+</section>
+
+<footer>
+⚔ PURGE EMPIRE CHECK BAN<br><br>
+© 2026 • Tous droits réservés
+</footer>
+</main>
+
+<script>
+document.getElementById("checker").addEventListener("submit",function(e){
+ e.preventDefault();
+ const phone=document.getElementById("phone").value.trim();
+ const result=document.getElementById("result");
+ const clean=phone.replace(/[\s()-]/g,"");
+
+ result.style.display="block";
+
+ if(!/^\+[1-9]\d{7,14}$/.test(clean)){
+ result.textContent="Format incorrect. Utilise le format international, par exemple +242060000000.";
+ return;
+ }
+
+ result.textContent="Numéro reçu : "+clean+
+ ". Statut de bannissement impossible à confirmer : aucune API officielle publique ne fournit cette information.";
+});
+</script>
+</body>
+</html>
